@@ -1,7 +1,3 @@
-
-
-
-
 from datetime import datetime
 
 # Import validation functions
@@ -70,4 +66,3 @@ def calculate_progress(tasks=tasks):
     completed_count = sum(1 for task in tasks if task.get("completed", False))
     progress = (completed_count / len(tasks)) * 100
     return progress
-Analysing

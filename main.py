@@ -1,7 +1,3 @@
-
-
-
-
 # Import functions from task_manager.task_utils package
 from task_manager.task_utils import (
     add_task,
@@ -54,4 +50,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-Analysing
