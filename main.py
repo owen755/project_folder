@@ -1,3 +1,7 @@
+
+
+
+
 # Import functions from task_manager.task_utils package
 from task_manager.task_utils import (
     add_task,
@@ -28,11 +32,11 @@ def main():
             if not tasks:
                 print("No tasks available to mark as complete.")
             else:
-                for idx, task in enumerate(tasks):
+                for idx, task in enumerate(tasks, start=1):
                     status = "Completed" if task["completed"] else "Pending"
                     print(f"{idx}. {task['title']} [{status}]")
                 try:
-                    index = int(input("Enter the index of the task to mark as complete: "))
+                    index = int(input("Enter the task number to mark as complete: ")) - 1
                     mark_task_as_complete(index)
                 except ValueError:
                     print("Invalid input. Please enter a valid number.")
@@ -50,3 +54,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+Analysing

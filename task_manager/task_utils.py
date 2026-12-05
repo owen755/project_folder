@@ -1,3 +1,7 @@
+
+
+
+
 from datetime import datetime
 
 # Import validation functions
@@ -20,14 +24,12 @@ tasks = []
 
 # Implement add_task function
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid task title. Title cannot be empty.")
-        return
-    if not validate_task_description(description):
-        print("Invalid task description. Description cannot be empty.")
-        return
-    if not validate_due_date(due_date):
-        print("Invalid due date. Please use YYYY-MM-DD format.")
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as e:
+        print(f"Error: {e}")
         return
 
     task = {
@@ -68,3 +70,4 @@ def calculate_progress(tasks=tasks):
     completed_count = sum(1 for task in tasks if task.get("completed", False))
     progress = (completed_count / len(tasks)) * 100
     return progress
+Analysing
